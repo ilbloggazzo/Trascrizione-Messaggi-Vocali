@@ -14,15 +14,13 @@
 
 ## Anteprime dell'app / App previews
 
-<div align="center">
-  <img src="docs/preview-home.svg" alt="Home: importa audio e seleziona il modello" width="245" />
-  <img src="docs/preview-transcription.svg" alt="Trascrizione completata con barra delle azioni compatta" width="245" />
-  <img src="docs/preview-overlay.svg" alt="Finestra flottante con pulsanti minimizza e chiudi" width="245" />
-</div>
+| Home | Trascrizione | Finestra flottante |
+| :---: | :---: | :---: |
+| [![Home](./docs/preview-home.svg)](./docs/preview-home.svg) | [![Trascrizione](./docs/preview-transcription.svg)](./docs/preview-transcription.svg) | [![Finestra flottante](./docs/preview-overlay.svg)](./docs/preview-overlay.svg) |
 
-<p align="center"><sub>Home · Trascrizione / Transcription · Finestra flottante / Floating overlay</sub></p>
+Apri le immagini a dimensione intera: [Home](./docs/preview-home.svg) · [Trascrizione](./docs/preview-transcription.svg) · [Finestra flottante](./docs/preview-overlay.svg).
 
-*Anteprime illustrative ricostruite dall'interfaccia della versione 1.2.1 Beta, con testo di esempio; non sono screenshot acquisiti da uno smartphone. / Illustrative UI previews based on version 1.2.1 Beta, with sample text; not device screenshots.*
+*Anteprime illustrative della versione 1.2.1 Beta con testo di esempio, non screenshot acquisiti da uno smartphone. / Illustrative UI previews of version 1.2.1 Beta with sample text, not device screenshots.*
 
 ## Italiano
 
