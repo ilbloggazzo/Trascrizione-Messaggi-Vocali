@@ -7,7 +7,7 @@
 
 **Sviluppata da Stefano Bruno**
 
-Il nuovo nome sarà visualizzato nell’app dalla versione 1.3.0 Beta; l’APK 1.2.1 mantiene il nome precedente.
+**In preparazione: 1.4.0 Beta – Smart Assistant.** Il pacchetto sorgente è pronto per il collaudo; il ramo `main` e l’APK scaricabile rimangono alla versione 1.2.1 fino al caricamento della nuova beta.
 
 [![Download APK](https://img.shields.io/badge/Download-APK%20Beta-087F70?style=for-the-badge)](https://github.com/ilbloggazzo/Trascrizione-Messaggi-Vocali/releases/tag/v1.2.1-beta01)
 
@@ -26,6 +26,12 @@ Apri le immagini a dimensione intera: [Home](./docs/preview-home.svg) · [Trascr
 
 *Anteprime illustrative della versione 1.2.1 Beta con testo di esempio, non screenshot acquisiti da uno smartphone. / Illustrative UI previews of version 1.2.1 Beta with sample text, not device screenshots.*
 
+### Anteprima Smart Assistant 1.4 (in preparazione)
+
+[![Anteprima Smart Assistant](./docs/preview-smart-assistant.svg)](./docs/preview-smart-assistant.svg)
+
+*Mockup illustrativo, non screenshot del dispositivo.*
+
 ## Italiano
 
 Trascrivi vocali condivisi da WhatsApp e altri file audio in italiano. Dopo il download iniziale del modello, la trascrizione avviene **offline sul dispositivo**, senza account, pubblicità o abbonamenti. È un progetto indipendente, non affiliato a WhatsApp o Meta.
@@ -40,6 +46,18 @@ Trascrivi vocali condivisi da WhatsApp e altri file audio in italiano. Dopo il d
 - Sei modelli Whisper Tiny/Base/Small, originali e quantizzati; Turbo, benchmark CPU e diagnostica.
 - Dizionario personale, filtro passa-alto e rimozione facoltativa dei silenzi ai bordi.
 - Tema chiaro/scuro, icone compatte e impostazioni della finestra.
+
+### Novità previste per la 1.4.0 Beta
+
+- Annullamento cooperativo della trascrizione nell’app e nella finestra flottante; i tempi dipendono dal backend.
+- Formattazione locale con anteprima, paragrafi e rimozione facoltativa degli intercalari.
+- Estrazione indicativa di date, orari, riferimenti temporali, numeri di telefono ed email presenti nel testo.
+- Storico raggruppato per data e conservazione facoltativa di 24 ore, 7 o 30 giorni (eliminazione all’accesso).
+- Importazione di video con traccia audio supportata.
+- Protezione facoltativa delle schermate e collegamento alle segnalazioni GitHub.
+- Funzioni della 1.3.0 di test: selezione intelligente del modello, tempo residuo, bolla con avanzamento, correzioni, riproduzione sincronizzata e controllo aggiornamenti GitHub.
+
+Le funzioni sono presenti nel pacchetto di test, ma non ancora nella build scaricabile. Vulkan rimane sperimentale.
 
 ### Installazione
 
