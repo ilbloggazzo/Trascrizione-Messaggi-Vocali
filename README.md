@@ -1,0 +1,62 @@
+<div align="center">
+<img src="docs/logo.svg" alt="Logo Trascrizione Messaggi Vocali" width="96" />
+
+# Trascrizione Messaggi Vocali
+
+**Vocali in italiano, direttamente sul tuo Android.**
+
+[![Download APK](https://img.shields.io/badge/Download-APK%20Beta-087F70?style=for-the-badge)](https://github.com/ilbloggazzo/Trascrizione-Messaggi-Vocali/releases/tag/v1.2.1-beta01)
+
+[![Android](https://img.shields.io/badge/Android-10%2B-3DDC84)](#compatibilità) [![Licenza](https://img.shields.io/badge/License-MIT-blue)](LICENSE) [![Stato](https://img.shields.io/badge/Status-Beta-orange)](https://github.com/ilbloggazzo/Trascrizione-Messaggi-Vocali/releases)
+
+[Italiano](#italiano) · [English](#english) · [Privacy](PRIVACY.md) · [Changelog](CHANGELOG.md)
+</div>
+
+## Italiano
+
+Trascrivi vocali condivisi da WhatsApp e altri file audio in italiano. Dopo il download iniziale del modello, la trascrizione avviene **offline sul dispositivo**, senza account, pubblicità o abbonamenti. È un progetto indipendente, non affiliato a WhatsApp o Meta.
+
+### Funzionalità
+
+- Condivisione di un vocale all'app o importazione audio.
+- Finestra flottante trascinabile, ridimensionabile e minimizzabile.
+- Anteprima progressiva della trascrizione, stato e cronometro; il testo provvisorio può cambiare.
+- Copia, condivisione, ascolto dell'audio, riassunto estrattivo, esportazione TXT e testo integrale.
+- Storico locale facoltativo, ricerca e cancellazione.
+- Sei modelli Whisper Tiny/Base/Small, originali e quantizzati; Turbo, benchmark CPU e diagnostica.
+- Dizionario personale, filtro passa-alto e rimozione facoltativa dei silenzi ai bordi.
+- Tema chiaro/scuro, icone compatte e impostazioni della finestra.
+
+### Installazione
+
+1. Apri [Releases](https://github.com/ilbloggazzo/Trascrizione-Messaggi-Vocali/releases) e scarica l'APK CPU della beta.
+2. Consenti temporaneamente l'installazione da questa fonte Android e installa il file.
+3. Avvia l'app, scarica un modello (Base Q5_1 consigliato per iniziare), autorizza la finestra flottante se la desideri.
+4. In WhatsApp, tieni premuto un vocale, scegli **Condividi** e seleziona **Trascrizione Messaggi Vocali**.
+
+Gli aggiornamenti richiedono la stessa firma. Una build di sviluppo firmata con una chiave diversa non è aggiornabile direttamente: conserva prima i dati importanti. Il primo download del modello necessita di Internet. La finestra è un overlay, non un'integrazione nativa nella chat.
+
+### Compatibilità
+
+| Variante | Requisiti | Stato |
+|---|---|---|
+| CPU | Android 10+ (API 29), ARM64 | Beta pubblica |
+| Vulkan | Android 12+ (API 31), ARM64, GPU compatibile | Sperimentale; solo sorgenti e script, nessun APK pubblico in questa release |
+
+I tempi e l'accuratezza dipendono da dispositivo, modello e qualità audio. Le trascrizioni automatiche possono contenere errori. Il limite corrente è 30 minuti e 200 MiB per file.
+
+### Compilazione e contributi
+
+Su Windows estrai/clona il progetto e avvia `COMPILA.bat` per la build CPU di sviluppo. Per dettagli e variante Vulkan: [guida tecnica](docs/DEVELOPMENT.md). Per compilare e firmare localmente una release: `PREPARA-APK-PUBBLICO.bat`.
+
+Segnala problemi o idee in [Issues](https://github.com/ilbloggazzo/Trascrizione-Messaggi-Vocali/issues/new/choose). Non allegare audio privati, trascrizioni, password o chiavi di firma. Consulta [Privacy](PRIVACY.md) e [Licenze di terze parti](THIRD_PARTY_NOTICES.md).
+
+## English
+
+An independent Android app for transcribing Italian voice messages shared from WhatsApp and other audio files. After downloading a speech model, recognition runs locally on your phone. No account, ads or subscription. Not affiliated with WhatsApp or Meta.
+
+**Features:** floating overlay, progressive transcription preview, copy/share/playback, extractive summary, TXT export, optional local history, six Whisper models, CPU benchmark, custom vocabulary and light/dark themes.
+
+**Install:** download the CPU APK from [Releases](https://github.com/ilbloggazzo/Trascrizione-Messaggi-Vocali/releases), allow installation from the chosen Android source, download a model, and share an audio message to the app. CPU requires Android 10+ and ARM64. Vulkan is experimental, requires Android 12+ and compatible hardware, and is not distributed as an APK in this release. Recognition is currently limited to Italian. An Internet connection is required to download models and for optional update checks; transcription itself is local.
+
+**Build:** run `COMPILA.bat` on Windows. The source is licensed under MIT; dependencies retain their own licenses. See [Privacy](PRIVACY.md), [Changelog](CHANGELOG.md) and [Issues](https://github.com/ilbloggazzo/Trascrizione-Messaggi-Vocali/issues/new/choose).
