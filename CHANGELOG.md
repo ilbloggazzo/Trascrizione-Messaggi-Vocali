@@ -1,6 +1,6 @@
 # Changelog
 
-## 1.4.0-beta01 — Smart Assistant (sorgenti beta; APK in attesa)
+## 1.4.0-beta01 — Smart Assistant (pre-release)
 - Annullamento cooperativo del vocale in corso (app e overlay), con controllo anche durante importazione e decodifica; latenza variabile secondo il backend.
 - Formattazione locale con anteprima, paragrafi e rimozione facoltativa degli intercalari. Il testo originale non viene sovrascritto senza conferma.
 - Estrazione indicativa di date, riferimenti temporali, orari, telefoni ed email presenti nel testo; nessuna generazione di appuntamenti.
