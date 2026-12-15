@@ -1,11 +1,13 @@
 <div align="center">
-<img src="docs/logo.svg" alt="Logo Trascrizione Messaggi Vocali" width="96" />
+<img src="docs/logo.svg" alt="Logo Trascrizione Messaggi Vocali WhatsApp" width="96" />
 
-# Trascrizione Messaggi Vocali
+# Trascrizione Messaggi Vocali WhatsApp
 
 **Vocali in italiano, direttamente sul tuo Android.**
 
 **Sviluppata da Stefano Bruno**
+
+Il nuovo nome sarà visualizzato nell’app dalla versione 1.3.0 Beta; l’APK 1.2.1 mantiene il nome precedente.
 
 [![Download APK](https://img.shields.io/badge/Download-APK%20Beta-087F70?style=for-the-badge)](https://github.com/ilbloggazzo/Trascrizione-Messaggi-Vocali/releases/tag/v1.2.1-beta01)
 
