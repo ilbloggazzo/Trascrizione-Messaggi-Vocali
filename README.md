@@ -12,6 +12,18 @@
 [Italiano](#italiano) · [English](#english) · [Privacy](PRIVACY.md) · [Changelog](CHANGELOG.md)
 </div>
 
+## Anteprime dell'app / App previews
+
+<div align="center">
+  <img src="docs/preview-home.svg" alt="Home: importa audio e seleziona il modello" width="245" />
+  <img src="docs/preview-transcription.svg" alt="Trascrizione completata con barra delle azioni compatta" width="245" />
+  <img src="docs/preview-overlay.svg" alt="Finestra flottante con pulsanti minimizza e chiudi" width="245" />
+</div>
+
+<p align="center"><sub>Home · Trascrizione / Transcription · Finestra flottante / Floating overlay</sub></p>
+
+*Anteprime illustrative ricostruite dall'interfaccia della versione 1.2.1 Beta, con testo di esempio; non sono screenshot acquisiti da uno smartphone. / Illustrative UI previews based on version 1.2.1 Beta, with sample text; not device screenshots.*
+
 ## Italiano
 
 Trascrivi vocali condivisi da WhatsApp e altri file audio in italiano. Dopo il download iniziale del modello, la trascrizione avviene **offline sul dispositivo**, senza account, pubblicità o abbonamenti. È un progetto indipendente, non affiliato a WhatsApp o Meta.
