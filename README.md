@@ -7,7 +7,7 @@
 
 **Sviluppata da Stefano Bruno**
 
-**In preparazione: 1.4.0 Beta – Smart Assistant.** Il pacchetto sorgente è pronto per il collaudo; il ramo `main` e l’APK scaricabile rimangono alla versione 1.2.1 fino al caricamento della nuova beta.
+**Sorgenti 1.4.0 Beta disponibili; APK in attesa di collaudo e pubblicazione.**
 
 [![Download APK](https://img.shields.io/badge/Download-APK%20Beta-087F70?style=for-the-badge)](https://github.com/ilbloggazzo/Trascrizione-Messaggi-Vocali/releases/tag/v1.2.1-beta01)
 
@@ -47,24 +47,30 @@ Trascrivi vocali condivisi da WhatsApp e altri file audio in italiano. Dopo il d
 - Dizionario personale, filtro passa-alto e rimozione facoltativa dei silenzi ai bordi.
 - Tema chiaro/scuro, icone compatte e impostazioni della finestra.
 
-### Novità previste per la 1.4.0 Beta
+### Funzioni introdotte nella 1.3.0 di test
 
-- Annullamento cooperativo della trascrizione nell’app e nella finestra flottante; i tempi dipendono dal backend.
-- Formattazione locale con anteprima, paragrafi e rimozione facoltativa degli intercalari.
-- Estrazione indicativa di date, orari, riferimenti temporali, numeri di telefono ed email presenti nel testo.
-- Storico raggruppato per data e conservazione facoltativa di 24 ore, 7 o 30 giorni (eliminazione all’accesso).
-- Importazione di video con traccia audio supportata.
-- Protezione facoltativa delle schermate e collegamento alle segnalazioni GitHub.
-- Funzioni della 1.3.0 di test: selezione intelligente del modello, tempo residuo, bolla con avanzamento, correzioni, riproduzione sincronizzata e controllo aggiornamenti GitHub.
+- Scelta intelligente tra i modelli già scaricati e stima indicativa del tempo residuo.
+- Bolla con avanzamento e indicatore di completamento.
+- Correzione del testo, timestamp, barra audio e velocità di ascolto.
+- Notifiche facoltative e controllo aggiornamenti tramite GitHub Releases.
+- Vulkan sperimentale, con fallback su errori gestibili; non sui crash nativi.
 
-Le funzioni sono presenti nel pacchetto di test, ma non ancora nella build scaricabile. Vulkan rimane sperimentale.
+### Novità della 1.4.0 Beta – Smart Assistant
+
+- Annullamento cooperativo del vocale in corso (app e overlay), con controllo anche durante importazione e decodifica; latenza variabile secondo il backend.
+- Formattazione locale con anteprima, paragrafi e rimozione facoltativa degli intercalari. Il testo originale non viene sovrascritto senza conferma.
+- Estrazione indicativa di date, riferimenti temporali, orari, telefoni ed email presenti nel testo; nessuna generazione di appuntamenti.
+- Storico raggruppato per data e conservazione facoltativa (24 ore, 7 o 30 giorni), applicata all’accesso.
+- Importazione video con traccia audio supportata da Android; stessi limiti dei file audio.
+- Protezione facoltativa delle schermate tramite FLAG_SECURE e collegamento alle Issues GitHub.
+- Mantiene nome, crediti Stefano Bruno, identificativo, aggiornamenti GitHub e le funzioni della 1.3.0 di test.
 
 ### Installazione
 
 1. Apri [Releases](https://github.com/ilbloggazzo/Trascrizione-Messaggi-Vocali/releases) e scarica l'APK CPU della beta.
 2. Consenti temporaneamente l'installazione da questa fonte Android e installa il file.
 3. Avvia l'app, scarica un modello (Base Q5_1 consigliato per iniziare), autorizza la finestra flottante se la desideri.
-4. In WhatsApp, tieni premuto un vocale, scegli **Condividi** e seleziona **Trascrizione Messaggi Vocali**.
+4. In WhatsApp, tieni premuto un vocale, scegli **Condividi** e seleziona **Trascrizione Messaggi Vocali WhatsApp**.
 
 Gli aggiornamenti richiedono la stessa firma. Una build di sviluppo firmata con una chiave diversa non è aggiornabile direttamente: conserva prima i dati importanti. Il primo download del modello necessita di Internet. La finestra è un overlay, non un'integrazione nativa nella chat.
 
@@ -90,5 +96,7 @@ An independent Android app for transcribing Italian voice messages shared from W
 **Features:** floating overlay, progressive transcription preview, copy/share/playback, extractive summary, TXT export, optional local history, six Whisper models, CPU benchmark, custom vocabulary and light/dark themes.
 
 **Install:** download the CPU APK from [Releases](https://github.com/ilbloggazzo/Trascrizione-Messaggi-Vocali/releases), allow installation from the chosen Android source, download a model, and share an audio message to the app. CPU requires Android 10+ and ARM64. Vulkan is experimental, requires Android 12+ and compatible hardware, and is not distributed as an APK in this release. Recognition is currently limited to Italian. An Internet connection is required to download models and for optional update checks; transcription itself is local.
+
+**1.4.0 beta:** cooperative cancellation (backend-dependent), local text formatting and literal reference extraction, history grouped by date, optional retention on access, video audio import and optional screenshot protection.
 
 **Build:** run `COMPILA.bat` on Windows. The source is licensed under MIT; dependencies retain their own licenses. See [Privacy](PRIVACY.md), [Changelog](CHANGELOG.md) and [Issues](https://github.com/ilbloggazzo/Trascrizione-Messaggi-Vocali/issues/new/choose).

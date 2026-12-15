@@ -16,7 +16,7 @@ final class AudioDecoder {
         Resampler(Samples out,int rate){this.out=out;this.rate=rate;}
         void put(float v)throws IOException{if(index==0){out.add(v);next=rate/16000.0;}else{while(next<=index){float t=(float)(next-(index-1));out.add(prev+(v-prev)*t);next+=rate/16000.0;}}prev=v;index++;}
     }
-    static float[] decode(File file)throws Exception{
+    static float[] decode(File file,Engine.Progress progress)throws Exception{
         MediaExtractor ex=new MediaExtractor(); MediaCodec codec=null;
         try{
             ex.setDataSource(file.getAbsolutePath()); MediaFormat fmt=null;
@@ -25,7 +25,7 @@ final class AudioDecoder {
             int rate=fmt.getInteger(MediaFormat.KEY_SAMPLE_RATE),channels=fmt.getInteger(MediaFormat.KEY_CHANNEL_COUNT),encoding=AudioFormat.ENCODING_PCM_16BIT;
             codec=MediaCodec.createDecoderByType(fmt.getString(MediaFormat.KEY_MIME));codec.configure(fmt,null,null,0);codec.start();
             MediaCodec.BufferInfo info=new MediaCodec.BufferInfo();boolean inDone=false,outDone=false;Samples samples=new Samples();Resampler res=new Resampler(samples,rate);long last=System.nanoTime();
-            while(!outDone){boolean active=false;
+            while(!outDone){Engine.checkCancelled(progress);boolean active=false;
                 if(!inDone){int i=codec.dequeueInputBuffer(10000);if(i>=0){ByteBuffer b=codec.getInputBuffer(i);b.clear();int n=ex.readSampleData(b,0);if(n<0){codec.queueInputBuffer(i,0,0,0,MediaCodec.BUFFER_FLAG_END_OF_STREAM);inDone=true;}else{codec.queueInputBuffer(i,0,n,ex.getSampleTime(),0);ex.advance();}active=true;}}
                 int o=codec.dequeueOutputBuffer(info,10000);
                 if(o==MediaCodec.INFO_OUTPUT_FORMAT_CHANGED){MediaFormat f=codec.getOutputFormat();int newRate=f.getInteger(MediaFormat.KEY_SAMPLE_RATE);channels=f.getInteger(MediaFormat.KEY_CHANNEL_COUNT);encoding=f.containsKey(MediaFormat.KEY_PCM_ENCODING)?f.getInteger(MediaFormat.KEY_PCM_ENCODING):AudioFormat.ENCODING_PCM_16BIT;if(newRate!=rate){rate=newRate;res=new Resampler(samples,rate);}active=true;}

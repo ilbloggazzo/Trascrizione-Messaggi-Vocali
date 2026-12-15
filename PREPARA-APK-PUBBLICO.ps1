@@ -4,6 +4,11 @@ $env:VOCALTEXT_PUBLIC_RELEASE = '1'
 $env:VOCALTEXT_VULKAN = '0'
 [Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12
 function Check-Exit($message) { if ($LASTEXITCODE -ne 0) { throw $message } }
+$keys = Join-Path $env:LOCALAPPDATA 'VocalTextSigning'
+New-Item -ItemType Directory -Force $keys | Out-Null
+$key = Join-Path $keys 'vocaltext-release.p12'
+if (-not (Test-Path -LiteralPath $key)) { throw "Chiave della beta pubblica non trovata: $key. Ripristina la chiave originale; non crearne una nuova per un aggiornamento." }
+
 $asset = Join-Path $PSScriptRoot 'app\src\main\assets\licenses'
 New-Item -ItemType Directory -Force $asset | Out-Null
 Copy-Item -LiteralPath 'LICENSE' -Destination (Join-Path $asset 'VocalText.txt') -Force
@@ -18,19 +23,12 @@ $zipalign = Join-Path $tools 'zipalign.exe'
 $signer = Join-Path $tools 'apksigner.bat'
 $keytool = Join-Path $env:JAVA_HOME 'bin\keytool.exe'
 foreach ($f in @($zipalign,$signer,$keytool)) { if (-not (Test-Path -LiteralPath $f)) { throw "Tool missing: $f" } }
-$keys = Join-Path $env:LOCALAPPDATA 'VocalTextSigning'
-New-Item -ItemType Directory -Force $keys | Out-Null
-$key = Join-Path $keys 'vocaltext-release.p12'
-if (-not (Test-Path -LiteralPath $key)) {
-    Write-Host 'Creazione chiave di firma RELEASE dedicata. Scegli una password e conservala.' -ForegroundColor Yellow
-    & $keytool -genkeypair -v -storetype PKCS12 -keystore $key -alias vocaltext -keyalg RSA -keysize 3072 -validity 10000 -dname 'CN=VocalText, O=ilbloggazzo'
-    Check-Exit 'Creazione chiave non riuscita.'
-}
+
 $dist = Join-Path $PSScriptRoot 'dist'
 New-Item -ItemType Directory -Force $dist | Out-Null
 $unsigned = Join-Path $PSScriptRoot 'app\build\outputs\apk\release\app-release-unsigned.apk'
 $aligned = Join-Path $dist 'aligned-unsigned.tmp.apk'
-$apk = Join-Path $dist 'Trascrizione-Messaggi-Vocali-1.2.1-beta01.apk'
+$apk = Join-Path $dist 'Trascrizione-Messaggi-Vocali-1.4.0-beta01.apk'
 & $zipalign -P 16 -f 4 $unsigned $aligned
 Check-Exit 'zipalign non riuscito.'
 Write-Host 'Inserisci la password della chiave di firma (non viene salvata nello script).'
@@ -46,4 +44,4 @@ $hash = (Get-FileHash -LiteralPath $apk -Algorithm SHA256).Hash.ToLowerInvariant
 Write-Host "APK pubblico firmato: $apk" -ForegroundColor Green
 Write-Host "CONSERVA una copia sicura della chiave fuori dal repository: $key" -ForegroundColor Yellow
 Write-Host 'Prova questo APK su un dispositivo di test prima di pubblicare. Una chiave diversa dalla debug impedisce la normale installazione sopra la vecchia app. Non disinstallare senza salvare i dati.' -ForegroundColor Yellow
-Write-Host 'Poi avvia PUBBLICA-SU-GITHUB.bat.'
+Write-Host 'Versione di test: non pubblicare prima del collaudo.'

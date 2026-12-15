@@ -10,8 +10,8 @@ if not exist "COMPILA.ps1" (
     pause
     exit /b 1
 )
-set "APKNAME=Trascrizione-Messaggi-Vocali-1.2.1-beta01.apk"
-if "%VOCALTEXT_VULKAN%"=="1" set "APKNAME=Trascrizione-Messaggi-Vocali-1.2.1-beta01-Vulkan.apk"
+set "APKNAME=Trascrizione-Messaggi-Vocali-1.4.0-beta01.apk"
+if "%VOCALTEXT_VULKAN%"=="1" set "APKNAME=Trascrizione-Messaggi-Vocali-1.4.0-beta01-Vulkan.apk"
 echo Avvio compilazione di VocalText...
 echo.
 powershell.exe -NoLogo -NoProfile -ExecutionPolicy Bypass -File "%~dp0COMPILA.ps1"

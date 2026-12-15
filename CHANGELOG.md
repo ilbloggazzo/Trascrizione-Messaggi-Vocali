@@ -1,14 +1,23 @@
 # Changelog
 
-## 1.4.0-beta01 — Smart Assistant (pacchetto di test, non pubblicato)
-- Annullamento cooperativo della trascrizione nell’app e nella finestra flottante; i tempi dipendono dal backend.
-- Formattazione locale con anteprima, paragrafi e rimozione facoltativa degli intercalari.
-- Estrazione indicativa di date, orari, riferimenti temporali, numeri di telefono ed email presenti nel testo.
-- Storico raggruppato per data e conservazione facoltativa di 24 ore, 7 o 30 giorni (eliminazione all’accesso).
-- Importazione di video con traccia audio supportata.
-- Protezione facoltativa delle schermate e collegamento alle segnalazioni GitHub.
-- Funzioni della 1.3.0 di test: selezione intelligente del modello, tempo residuo, bolla con avanzamento, correzioni, riproduzione sincronizzata e controllo aggiornamenti GitHub.
+## 1.4.0-beta01 — Smart Assistant (sorgenti beta; APK in attesa)
+- Annullamento cooperativo del vocale in corso (app e overlay), con controllo anche durante importazione e decodifica; latenza variabile secondo il backend.
+- Formattazione locale con anteprima, paragrafi e rimozione facoltativa degli intercalari. Il testo originale non viene sovrascritto senza conferma.
+- Estrazione indicativa di date, riferimenti temporali, orari, telefoni ed email presenti nel testo; nessuna generazione di appuntamenti.
+- Storico raggruppato per data e conservazione facoltativa (24 ore, 7 o 30 giorni), applicata all’accesso.
+- Importazione video con traccia audio supportata da Android; stessi limiti dei file audio.
+- Protezione facoltativa delle schermate tramite FLAG_SECURE e collegamento alle Issues GitHub.
+- Mantiene nome, crediti Stefano Bruno, identificativo, aggiornamenti GitHub e le funzioni della 1.3.0 di test.
 
+## 1.3.0-beta01 — Smart Transcription (test locale)
+- Nuovo nome visualizzato: Trascrizione Messaggi Vocali WhatsApp.
+- Crediti sviluppatore nella Home e nelle Impostazioni: Stefano Bruno.
+- Scelta intelligente dei modelli già scaricati, disattivata di default.
+- Stima indicativa del tempo residuo e bolla con avanzamento.
+- Controllo aggiornamenti via GitHub Releases (APK CPU), facoltativo all’avvio.
+- Notifiche di completamento facoltative, correzioni del testo (anche nella finestra flottante) e salvataggio nello storico, se attivo.
+- Timestamp dei segmenti Whisper, frase corrente durante l’ascolto, seek e velocità 1×/1,5×/2×.
+- Vulkan sperimentale: verifica preliminare compatibilità e protezione da ripetizione del tentativo dopo arresto nativo.
 
 ## 1.2.1-beta01 — Minimal UI
 - Six compact vector action icons, scrollable if the overlay is narrow.

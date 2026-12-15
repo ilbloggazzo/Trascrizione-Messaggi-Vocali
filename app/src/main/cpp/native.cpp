@@ -7,7 +7,7 @@
 #include <mutex>
 #include <chrono>
 struct Callbacks {
-    JavaVM* vm; jobject target; jmethodID progress, partial;
+    JavaVM* vm; jobject target; jmethodID progress, partial, cancelled;
     std::mutex preview_mutex;
     std::string prefix, last_preview;
     std::chrono::steady_clock::time_point last_emit{};
@@ -15,6 +15,7 @@ struct Callbacks {
 struct Env { JavaVM* vm; JNIEnv* env=nullptr; bool attached=false; explicit Env(JavaVM* v):vm(v){if(vm->GetEnv(reinterpret_cast<void**>(&env),JNI_VERSION_1_6)==JNI_EDETACHED){attached=vm->AttachCurrentThread(&env,nullptr)==JNI_OK;}} ~Env(){if(attached)vm->DetachCurrentThread();} };
 static jbyteArray bytes(JNIEnv* env,const std::string& text){auto b=env->NewByteArray((jsize)text.size());if(b&&!text.empty())env->SetByteArrayRegion(b,0,(jsize)text.size(),reinterpret_cast<const jbyte*>(text.data()));return b;}
 static void progress_cb(whisper_context*,whisper_state*,int n,void* data){auto* c=static_cast<Callbacks*>(data);Env e(c->vm);if(e.env){e.env->CallVoidMethod(c->target,c->progress,(jint)n);if(e.env->ExceptionCheck())e.env->ExceptionClear();}}
+static bool abort_cb(void* data){auto* c=static_cast<Callbacks*>(data);Env e(c->vm);if(!e.env)return false;const bool stop=e.env->CallBooleanMethod(c->target,c->cancelled)==JNI_TRUE;if(e.env->ExceptionCheck()){e.env->ExceptionClear();return true;}return stop;}
 static std::string confirmed_text(whisper_state* state){
     std::string text;
     for(int i=0;i<whisper_full_n_segments_from_state(state);++i)text+=whisper_full_get_segment_text_from_state(state,i);
@@ -26,7 +27,7 @@ static void send_preview(Callbacks* c,const std::string& text){
     if(e.env->ExceptionCheck())e.env->ExceptionClear();
 }
 static bool encoder_cb(whisper_context*,whisper_state* state,void* data){
-    auto* c=static_cast<Callbacks*>(data);std::lock_guard<std::mutex> lock(c->preview_mutex);
+    auto* c=static_cast<Callbacks*>(data);if(abort_cb(data))return false;std::lock_guard<std::mutex> lock(c->preview_mutex);
     c->prefix=confirmed_text(state);c->last_preview=c->prefix;c->last_emit={};
     return true;
 }
@@ -92,11 +93,20 @@ Java_it_vocaltext_app_Engine_transcribeNative(JNIEnv* env,jclass,jstring path,jf
         const int limit=whisper_n_audio_ctx(ctx.get());
         if(target<limit)wp.audio_ctx=target;
     }
-    Callbacks cb{};env->GetJavaVM(&cb.vm);cb.target=env->NewGlobalRef(callback);auto cls=env->GetObjectClass(callback);cb.progress=env->GetMethodID(cls,"onProgress","(I)V");cb.partial=env->GetMethodID(cls,"onPartial","([B)V");auto ready=env->GetMethodID(cls,"onReady","()V");env->DeleteLocalRef(cls);
-    if(!cb.target||!cb.progress||!cb.partial||!ready){if(cb.target)env->DeleteGlobalRef(cb.target);return nullptr;}
+    Callbacks cb{};env->GetJavaVM(&cb.vm);cb.target=env->NewGlobalRef(callback);auto cls=env->GetObjectClass(callback);cb.progress=env->GetMethodID(cls,"onProgress","(I)V");cb.partial=env->GetMethodID(cls,"onPartial","([B)V");cb.cancelled=env->GetMethodID(cls,"isCancelled","()Z");auto ready=env->GetMethodID(cls,"onReady","()V");auto segment=env->GetMethodID(cls,"onSegment","(JJ[B)V");env->DeleteLocalRef(cls);
+    if(!cb.target||!cb.progress||!cb.partial||!cb.cancelled||!ready||!segment){if(cb.target)env->DeleteGlobalRef(cb.target);return nullptr;}
+    wp.abort_callback=abort_cb;wp.abort_callback_user_data=&cb;
     wp.encoder_begin_callback=encoder_cb;wp.encoder_begin_callback_user_data=&cb;wp.logits_filter_callback=preview_cb;wp.logits_filter_callback_user_data=&cb;
     wp.progress_callback=progress_cb;wp.progress_callback_user_data=&cb;wp.new_segment_callback=segment_cb;wp.new_segment_callback_user_data=&cb;
     env->CallVoidMethod(callback,ready);if(env->ExceptionCheck()){env->DeleteGlobalRef(cb.target);return nullptr;}
-    int rc=whisper_full(ctx.get(),wp,audio.data(),n);env->DeleteGlobalRef(cb.target);if(rc!=0){cached_ctx.reset();cached_path.clear();return nullptr;}
-    std::string text;for(int i=0;i<whisper_full_n_segments(ctx.get());++i)text+=whisper_full_get_segment_text(ctx.get(),i);return bytes(env,text);
+    int rc=whisper_full(ctx.get(),wp,audio.data(),n);bool cancelled=abort_cb(&cb);env->DeleteGlobalRef(cb.target);if(rc!=0||cancelled){cached_ctx.reset();cached_path.clear();return nullptr;}
+    std::string text;
+    for(int i=0;i<whisper_full_n_segments(ctx.get());++i){
+        const char* raw=whisper_full_get_segment_text(ctx.get(),i);if(!raw)continue;
+        std::string part(raw);text+=part;
+        auto b=bytes(env,part);if(!b)return nullptr;
+        env->CallVoidMethod(callback,segment,(jlong)whisper_full_get_segment_t0(ctx.get(),i)*10,(jlong)whisper_full_get_segment_t1(ctx.get(),i)*10,b);
+        env->DeleteLocalRef(b);if(env->ExceptionCheck())return nullptr;
+    }
+    return bytes(env,text);
 }

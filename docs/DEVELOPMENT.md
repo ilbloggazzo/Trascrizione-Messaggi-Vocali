@@ -1,4 +1,4 @@
-# Trascrizione Messaggi Vocali — 1.2.1-beta01
+# Trascrizione Messaggi Vocali WhatsApp — 1.4.0-beta01 (test locale)
 
 Evoluzione di VocalText 1.0.0-alpha01. App Android indipendente per trascrivere vocali WhatsApp e altri audio in italiano. Nessuna affiliazione con WhatsApp/Meta. Nessun account, pubblicità, abbonamento o API a pagamento. L'elaborazione audio avviene localmente dopo aver scaricato il modello.
 
@@ -6,8 +6,8 @@ Evoluzione di VocalText 1.0.0-alpha01. App Android indipendente per trascrivere 
 
 1. Estrai questo archivio in una nuova cartella, conservando il precedente APK funzionante.
 2. Fai doppio clic su `COMPILA.bat`. Lo script riutilizza Java, Android SDK, NDK, CMake, Gradle e Git già presenti. Se mancano alcuni componenti, viene chiesta conferma per i download.
-3. Il file in uscita è `Trascrizione-Messaggi-Vocali-1.2.1-beta01.apk`. Se fallisce la compilazione, invia `errore-compilazione.txt`.
-4. Installa sopra la vecchia app sullo stesso telefono, **senza disinstallarla**. Application ID invariato (`it.vocaltext.app`), versionCode incrementato a 6. La firma debug deve essere la stessa; se Android rifiuta l'aggiornamento, non disinstallare prima di verificare la chiave.
+3. Il file in uscita è `Trascrizione-Messaggi-Vocali-1.4.0-beta01.apk`. Se fallisce la compilazione, invia `errore-compilazione.txt`.
+4. Installa sopra la vecchia app sullo stesso telefono, **senza disinstallarla**. Application ID invariato (`it.vocaltext.app`), versionCode 7. La firma debug deve essere la stessa; se Android rifiuta l'aggiornamento, non disinstallare prima di verificare la chiave.
 
 ## Novità 1.1.2
 
@@ -35,7 +35,7 @@ Test consigliati: aggiornamento senza perdita del Base; condivisione di un vocal
 
 ## Scheda store proposta
 
-Titolo: **Trascrizione Messaggi Vocali** (27 caratteri). Descrizione breve: **Trascrivi vocali WhatsApp in italiano, offline e senza account.** App indipendente: il riferimento a WhatsApp descrive la compatibilità e non indica affiliazione. Pubblicazione Google Play non ancora effettuata; verificare i requisiti di distribuzione e dichiarazioni dei permessi prima di pubblicare.
+Nome dell’app: **Trascrizione Messaggi Vocali WhatsApp** (37 caratteri). Titolo breve proposto per eventuale store: **Trascrizione Messaggi Vocali**. Descrizione breve: **Trascrivi vocali WhatsApp in italiano, offline e senza account.** App indipendente: il riferimento a WhatsApp descrive la compatibilità e non indica affiliazione. Pubblicazione Google Play non ancora effettuata; verificare i requisiti di distribuzione e dichiarazioni dei permessi prima di pubblicare.
 
 ## Motore e modelli
 
