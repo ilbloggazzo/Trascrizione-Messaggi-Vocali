@@ -5,6 +5,8 @@
 
 **Vocali in italiano, direttamente sul tuo Android.**
 
+**Sviluppata da Stefano Brubo**
+
 [![Download APK](https://img.shields.io/badge/Download-APK%20Beta-087F70?style=for-the-badge)](https://github.com/ilbloggazzo/Trascrizione-Messaggi-Vocali/releases/tag/v1.2.1-beta01)
 
 [![Android](https://img.shields.io/badge/Android-10%2B-3DDC84)](#compatibilità) [![Licenza](https://img.shields.io/badge/License-MIT-blue)](LICENSE) [![Stato](https://img.shields.io/badge/Status-Beta-orange)](https://github.com/ilbloggazzo/Trascrizione-Messaggi-Vocali/releases)
