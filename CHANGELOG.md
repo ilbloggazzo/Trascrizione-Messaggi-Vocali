@@ -1,5 +1,15 @@
 # Changelog
 
+## 1.4.0-beta01 — Smart Assistant (pacchetto di test, non pubblicato)
+- Annullamento cooperativo della trascrizione nell’app e nella finestra flottante; i tempi dipendono dal backend.
+- Formattazione locale con anteprima, paragrafi e rimozione facoltativa degli intercalari.
+- Estrazione indicativa di date, orari, riferimenti temporali, numeri di telefono ed email presenti nel testo.
+- Storico raggruppato per data e conservazione facoltativa di 24 ore, 7 o 30 giorni (eliminazione all’accesso).
+- Importazione di video con traccia audio supportata.
+- Protezione facoltativa delle schermate e collegamento alle segnalazioni GitHub.
+- Funzioni della 1.3.0 di test: selezione intelligente del modello, tempo residuo, bolla con avanzamento, correzioni, riproduzione sincronizzata e controllo aggiornamenti GitHub.
+
+
 ## 1.2.1-beta01 — Minimal UI
 - Six compact vector action icons, scrollable if the overlay is narrow.
 - Separate minimize and close controls; confirmation while a transcription is running.
