@@ -1,4 +1,4 @@
-> **Versione 1.4.3-beta01 — sorgenti aggiornati, APK in attesa di compilazione e collaudo.** L'ultimo APK pubblico è la versione CPU 1.4.0-beta01. La variante Vulkan 1.4.3 è compilabile dai sorgenti tramite lo script Windows dedicato.
+> **Versione 1.4.3-beta01 — APK Vulkan sperimentale disponibile.** Build di test Android 12+ ARM64, firmata Android Debug. La versione CPU pubblica 1.4.0-beta01 rimane disponibile separatamente.
 
 <div align="center">
 <img src="docs/logo.svg" alt="Logo Trascrizione Messaggi Vocali WhatsApp" width="96" />
@@ -9,11 +9,13 @@
 
 **Sviluppata da Stefano Bruno**
 
-[![Download APK](https://img.shields.io/badge/Download-APK%20CPU%201.4.0-087F70?style=for-the-badge)](https://github.com/ilbloggazzo/Trascrizione-Messaggi-Vocali/releases/tag/v1.4.0-beta01)
+[![Download Vulkan 1.4.3](https://img.shields.io/badge/Download-APK%20Vulkan%201.4.3-087F70?style=for-the-badge)](https://github.com/ilbloggazzo/Trascrizione-Messaggi-Vocali/releases/download/v1.4.3-beta01/Trascrizione-Messaggi-Vocali-1.4.3-beta01-Vulkan.apk)
+
+[![Download APK CPU](https://img.shields.io/badge/Download-APK%20CPU%201.4.0-546D67?style=for-the-badge)](https://github.com/ilbloggazzo/Trascrizione-Messaggi-Vocali/releases/tag/v1.4.0-beta01)
 
 [![Android](https://img.shields.io/badge/Android-10%2B-3DDC84)](#compatibilità) [![Licenza](https://img.shields.io/badge/License-MIT-blue)](LICENSE) [![Stato](https://img.shields.io/badge/Status-Beta-orange)](https://github.com/ilbloggazzo/Trascrizione-Messaggi-Vocali/releases)
 
-[Scarica i sorgenti 1.4.3 (ZIP)](https://github.com/ilbloggazzo/Trascrizione-Messaggi-Vocali/archive/refs/heads/main.zip)
+[Scarica i sorgenti 1.4.3 (ZIP)](https://github.com/ilbloggazzo/Trascrizione-Messaggi-Vocali/archive/refs/tags/v1.4.3-beta01.zip)
 
 [Italiano](#italiano) · [English](#english) · [Privacy](PRIVACY.md) · [Changelog](CHANGELOG.md)
 </div>
@@ -74,7 +76,7 @@ Trascrivi vocali condivisi da WhatsApp e altri file audio in italiano. Dopo il d
 
 ### Installazione
 
-1. Apri [Releases](https://github.com/ilbloggazzo/Trascrizione-Messaggi-Vocali/releases) e scarica l'APK CPU 1.4.0 (ultima beta pubblica).
+1. Scegli [Vulkan 1.4.3 sperimentale](https://github.com/ilbloggazzo/Trascrizione-Messaggi-Vocali/releases/download/v1.4.3-beta01/Trascrizione-Messaggi-Vocali-1.4.3-beta01-Vulkan.apk) (Android 12+ ARM64, build debug) oppure [CPU 1.4.0](https://github.com/ilbloggazzo/Trascrizione-Messaggi-Vocali/releases/tag/v1.4.0-beta01).
 2. Consenti temporaneamente l'installazione da questa fonte Android e installa il file.
 3. Avvia l'app, scarica un modello (Base Q5_1 consigliato per iniziare), autorizza la finestra flottante se la desideri.
 4. In WhatsApp, tieni premuto un vocale, scegli **Condividi** e seleziona **Trascrizione Messaggi Vocali WhatsApp**.
@@ -86,7 +88,7 @@ Gli aggiornamenti richiedono la stessa firma. Una build di sviluppo firmata con 
 | Variante | Requisiti | Stato |
 |---|---|---|
 | CPU | Android 10+ (API 29), ARM64 | APK pubblico 1.4.0; sorgenti 1.4.3 |
-| Vulkan | Android 12+ (API 31), ARM64, GPU compatibile | Sperimentale; sorgenti 1.4.3, APK da compilare |
+| Vulkan | Android 12+ (API 31), ARM64, GPU compatibile | APK 1.4.3 sperimentale (firma debug) |
 
 I tempi e l'accuratezza dipendono da dispositivo, modello e qualità audio. Le trascrizioni automatiche possono contenere errori. Il limite corrente è 30 minuti e 200 MiB per file.
 
@@ -102,10 +104,10 @@ An independent Android app for transcribing Italian voice messages shared from W
 
 **Features:** floating overlay, progressive transcription preview, copy/share/playback, text editing, reference extraction, full text, optional local history, six Whisper models, CPU benchmark, custom vocabulary and light/dark themes.
 
-**Install:** download the public 1.4.0 CPU APK from [Releases](https://github.com/ilbloggazzo/Trascrizione-Messaggi-Vocali/releases), allow installation from the chosen Android source, download a model, and share an audio message to the app. CPU requires Android 10+ and ARM64. Vulkan is experimental, requires Android 12+ and compatible hardware, and is not distributed as an APK in this release. Recognition is currently limited to Italian. An Internet connection is required to download models and for optional update checks; transcription itself is local.
+**Install:** download the [experimental 1.4.3 Vulkan APK](https://github.com/ilbloggazzo/Trascrizione-Messaggi-Vocali/releases/download/v1.4.3-beta01/Trascrizione-Messaggi-Vocali-1.4.3-beta01-Vulkan.apk) or the [1.4.0 CPU APK](https://github.com/ilbloggazzo/Trascrizione-Messaggi-Vocali/releases/tag/v1.4.0-beta01), allow installation from the chosen Android source, download a model, and share an audio message to the app. CPU requires Android 10+ and ARM64. Vulkan requires Android 12+ and compatible hardware; its debug-signed test build cannot directly update differently signed APKs. Recognition is currently limited to Italian. An Internet connection is required to download models and for optional update checks; transcription itself is local.
 
 **1.4.3 beta:** the full Home title fits on a single line using adaptive text sizing.
 
 **1.4.2 beta:** cooperative cancellation (backend-dependent), local text formatting, compact edit and reference actions replacing summary and TXT export, history grouped by date, optional retention on access, video audio import and optional screenshot protection.
 
-**Build:** run `COMPILA.bat` on Windows, or `COMPILA-VULKAN-SPERIMENTALE.bat` for the experimental Vulkan build. The 1.4.3 source is available now; its APK is pending compilation and testing. The source is licensed under MIT; dependencies retain their own licenses. See [Privacy](PRIVACY.md), [Changelog](CHANGELOG.md) and [Issues](https://github.com/ilbloggazzo/Trascrizione-Messaggi-Vocali/issues/new/choose).
+**Build:** run `COMPILA.bat` on Windows, or `COMPILA-VULKAN-SPERIMENTALE.bat` for the experimental Vulkan build. The 1.4.3 experimental Vulkan APK and source are available; the public CPU APK remains at version 1.4.0. The source is licensed under MIT; dependencies retain their own licenses. See [Privacy](PRIVACY.md), [Changelog](CHANGELOG.md) and [Issues](https://github.com/ilbloggazzo/Trascrizione-Messaggi-Vocali/issues/new/choose).

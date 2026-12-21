@@ -1,8 +1,9 @@
 # Changelog
 
-## 1.4.3-beta01 — Compact Home (sorgenti beta; APK in attesa)
+## 1.4.3-beta01 — Compact Home (pre-release Vulkan)
 - Titolo completo della Home su una riga, con dimensione adattiva allo spazio disponibile.
-- Motore, azioni, impostazioni e variante sperimentale Vulkan invariati.
+- Motore, azioni e impostazioni invariati.
+- APK Vulkan sperimentale disponibile su GitHub (Android 12+ ARM64, firma debug); APK CPU pubblico ancora alla versione 1.4.0.
 
 ## 1.4.2-beta01 — Compact UI (test locale)
 - Riassunto ed Esporta TXT sostituiti dalle icone Modifica testo e Informazioni nel testo in entrambe le interfacce.
