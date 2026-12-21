@@ -1,3 +1,5 @@
+> **Versione 1.4.3-beta01 — sorgenti aggiornati, APK in attesa di compilazione e collaudo.** L'ultimo APK pubblico è la versione CPU 1.4.0-beta01. La variante Vulkan 1.4.3 è compilabile dai sorgenti tramite lo script Windows dedicato.
+
 <div align="center">
 <img src="docs/logo.svg" alt="Logo Trascrizione Messaggi Vocali WhatsApp" width="96" />
 
@@ -7,9 +9,11 @@
 
 **Sviluppata da Stefano Bruno**
 
-[![Download APK](https://img.shields.io/badge/Download-APK%20Beta-087F70?style=for-the-badge)](https://github.com/ilbloggazzo/Trascrizione-Messaggi-Vocali/releases)
+[![Download APK](https://img.shields.io/badge/Download-APK%20CPU%201.4.0-087F70?style=for-the-badge)](https://github.com/ilbloggazzo/Trascrizione-Messaggi-Vocali/releases/tag/v1.4.0-beta01)
 
 [![Android](https://img.shields.io/badge/Android-10%2B-3DDC84)](#compatibilità) [![Licenza](https://img.shields.io/badge/License-MIT-blue)](LICENSE) [![Stato](https://img.shields.io/badge/Status-Beta-orange)](https://github.com/ilbloggazzo/Trascrizione-Messaggi-Vocali/releases)
+
+[Scarica i sorgenti 1.4.3 (ZIP)](https://github.com/ilbloggazzo/Trascrizione-Messaggi-Vocali/archive/refs/heads/main.zip)
 
 [Italiano](#italiano) · [English](#english) · [Privacy](PRIVACY.md) · [Changelog](CHANGELOG.md)
 </div>
@@ -22,9 +26,9 @@
 
 Apri le immagini a dimensione intera: [Home](./docs/preview-home.svg) · [Trascrizione](./docs/preview-transcription.svg) · [Finestra flottante](./docs/preview-overlay.svg).
 
-*Anteprime illustrative della versione 1.2.1 Beta con testo di esempio, non screenshot acquisiti da uno smartphone. / Illustrative UI previews of version 1.2.1 Beta with sample text, not device screenshots.*
+*Anteprime illustrative della versione 1.4.3 Beta con testo di esempio, non screenshot acquisiti da uno smartphone. / Illustrative UI previews of version 1.4.3 Beta with sample text, not device screenshots.*
 
-### Anteprima Smart Assistant 1.4 (in preparazione)
+### Informazioni nel testo · 1.4.3
 
 [![Anteprima Smart Assistant](./docs/preview-smart-assistant.svg)](./docs/preview-smart-assistant.svg)
 
@@ -39,7 +43,7 @@ Trascrivi vocali condivisi da WhatsApp e altri file audio in italiano. Dopo il d
 - Condivisione di un vocale all'app o importazione audio.
 - Finestra flottante trascinabile, ridimensionabile e minimizzabile.
 - Anteprima progressiva della trascrizione, stato e cronometro; il testo provvisorio può cambiare.
-- Copia, condivisione, ascolto dell'audio, riassunto estrattivo, esportazione TXT e testo integrale.
+- Copia, condivisione, ascolto dell'audio, modifica del testo, informazioni nel testo e testo integrale.
 - Storico locale facoltativo, ricerca e cancellazione.
 - Sei modelli Whisper Tiny/Base/Small, originali e quantizzati; Turbo, benchmark CPU e diagnostica.
 - Dizionario personale, filtro passa-alto e rimozione facoltativa dei silenzi ai bordi.
@@ -53,11 +57,16 @@ Trascrivi vocali condivisi da WhatsApp e altri file audio in italiano. Dopo il d
 - Notifiche facoltative e controllo aggiornamenti tramite GitHub Releases.
 - Vulkan sperimentale, con fallback su errori gestibili; non sui crash nativi.
 
-### Novità della 1.4.0 Beta – Smart Assistant
+### Novità della 1.4.3 Beta – Compact Home
+
+- Titolo completo della Home su una sola riga, con dimensione del carattere adattiva.
+
+### Novità della 1.4.2 Beta – Compact UI
 
 - Annullamento cooperativo del vocale in corso (app e overlay), con controllo anche durante importazione e decodifica; latenza variabile secondo il backend.
 - Formattazione locale con anteprima, paragrafi e rimozione facoltativa degli intercalari. Il testo originale non viene sovrascritto senza conferma.
-- Estrazione indicativa di date, riferimenti temporali, orari, telefoni ed email presenti nel testo; nessuna generazione di appuntamenti.
+- Rimossi i comandi Riassunto ed Esporta TXT dalla barra delle azioni.
+- Le sei icone della barra sono Copia, Condividi, Ascolta, Modifica testo (matita), Informazioni nel testo (i) e Testo integrale. I riferimenti individuati automaticamente vanno verificati.
 - Storico raggruppato per data e conservazione facoltativa (24 ore, 7 o 30 giorni), applicata all’accesso.
 - Importazione video con traccia audio supportata da Android; stessi limiti dei file audio.
 - Protezione facoltativa delle schermate tramite FLAG_SECURE e collegamento alle Issues GitHub.
@@ -65,7 +74,7 @@ Trascrivi vocali condivisi da WhatsApp e altri file audio in italiano. Dopo il d
 
 ### Installazione
 
-1. Apri [Releases](https://github.com/ilbloggazzo/Trascrizione-Messaggi-Vocali/releases) e scarica l'APK CPU della beta.
+1. Apri [Releases](https://github.com/ilbloggazzo/Trascrizione-Messaggi-Vocali/releases) e scarica l'APK CPU 1.4.0 (ultima beta pubblica).
 2. Consenti temporaneamente l'installazione da questa fonte Android e installa il file.
 3. Avvia l'app, scarica un modello (Base Q5_1 consigliato per iniziare), autorizza la finestra flottante se la desideri.
 4. In WhatsApp, tieni premuto un vocale, scegli **Condividi** e seleziona **Trascrizione Messaggi Vocali WhatsApp**.
@@ -76,14 +85,14 @@ Gli aggiornamenti richiedono la stessa firma. Una build di sviluppo firmata con 
 
 | Variante | Requisiti | Stato |
 |---|---|---|
-| CPU | Android 10+ (API 29), ARM64 | Beta pubblica |
-| Vulkan | Android 12+ (API 31), ARM64, GPU compatibile | Sperimentale; solo sorgenti e script, nessun APK pubblico in questa release |
+| CPU | Android 10+ (API 29), ARM64 | APK pubblico 1.4.0; sorgenti 1.4.3 |
+| Vulkan | Android 12+ (API 31), ARM64, GPU compatibile | Sperimentale; sorgenti 1.4.3, APK da compilare |
 
 I tempi e l'accuratezza dipendono da dispositivo, modello e qualità audio. Le trascrizioni automatiche possono contenere errori. Il limite corrente è 30 minuti e 200 MiB per file.
 
 ### Compilazione e contributi
 
-Su Windows estrai/clona il progetto e avvia `COMPILA.bat` per la build CPU di sviluppo. Per dettagli e variante Vulkan: [guida tecnica](docs/DEVELOPMENT.md). Per compilare e firmare localmente una release: `PREPARA-APK-PUBBLICO.bat`.
+Su Windows estrai/clona il progetto e avvia `COMPILA.bat` per la build CPU di sviluppo. Per la build Vulkan avvia `COMPILA-VULKAN-SPERIMENTALE.bat` (richiede Vulkan SDK e Visual Studio Build Tools già installati). L’APK di test viene salvato nella cartella del progetto. Per dettagli: [guida tecnica](docs/DEVELOPMENT.md). Per compilare e firmare localmente una release: `PREPARA-APK-PUBBLICO.bat`.
 
 Segnala problemi o idee in [Issues](https://github.com/ilbloggazzo/Trascrizione-Messaggi-Vocali/issues/new/choose). Non allegare audio privati, trascrizioni, password o chiavi di firma. Consulta [Privacy](PRIVACY.md) e [Licenze di terze parti](THIRD_PARTY_NOTICES.md).
 
@@ -91,10 +100,12 @@ Segnala problemi o idee in [Issues](https://github.com/ilbloggazzo/Trascrizione-
 
 An independent Android app for transcribing Italian voice messages shared from WhatsApp and other audio files. After downloading a speech model, recognition runs locally on your phone. No account, ads or subscription. Not affiliated with WhatsApp or Meta.
 
-**Features:** floating overlay, progressive transcription preview, copy/share/playback, extractive summary, TXT export, optional local history, six Whisper models, CPU benchmark, custom vocabulary and light/dark themes.
+**Features:** floating overlay, progressive transcription preview, copy/share/playback, text editing, reference extraction, full text, optional local history, six Whisper models, CPU benchmark, custom vocabulary and light/dark themes.
 
-**Install:** download the CPU APK from [Releases](https://github.com/ilbloggazzo/Trascrizione-Messaggi-Vocali/releases), allow installation from the chosen Android source, download a model, and share an audio message to the app. CPU requires Android 10+ and ARM64. Vulkan is experimental, requires Android 12+ and compatible hardware, and is not distributed as an APK in this release. Recognition is currently limited to Italian. An Internet connection is required to download models and for optional update checks; transcription itself is local.
+**Install:** download the public 1.4.0 CPU APK from [Releases](https://github.com/ilbloggazzo/Trascrizione-Messaggi-Vocali/releases), allow installation from the chosen Android source, download a model, and share an audio message to the app. CPU requires Android 10+ and ARM64. Vulkan is experimental, requires Android 12+ and compatible hardware, and is not distributed as an APK in this release. Recognition is currently limited to Italian. An Internet connection is required to download models and for optional update checks; transcription itself is local.
 
-**1.4.0 beta:** cooperative cancellation (backend-dependent), local text formatting and literal reference extraction, history grouped by date, optional retention on access, video audio import and optional screenshot protection.
+**1.4.3 beta:** the full Home title fits on a single line using adaptive text sizing.
 
-**Build:** run `COMPILA.bat` on Windows. The source is licensed under MIT; dependencies retain their own licenses. See [Privacy](PRIVACY.md), [Changelog](CHANGELOG.md) and [Issues](https://github.com/ilbloggazzo/Trascrizione-Messaggi-Vocali/issues/new/choose).
+**1.4.2 beta:** cooperative cancellation (backend-dependent), local text formatting, compact edit and reference actions replacing summary and TXT export, history grouped by date, optional retention on access, video audio import and optional screenshot protection.
+
+**Build:** run `COMPILA.bat` on Windows, or `COMPILA-VULKAN-SPERIMENTALE.bat` for the experimental Vulkan build. The 1.4.3 source is available now; its APK is pending compilation and testing. The source is licensed under MIT; dependencies retain their own licenses. See [Privacy](PRIVACY.md), [Changelog](CHANGELOG.md) and [Issues](https://github.com/ilbloggazzo/Trascrizione-Messaggi-Vocali/issues/new/choose).

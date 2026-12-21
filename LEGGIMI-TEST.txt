@@ -1,24 +1,25 @@
-TRASCRIZIONE MESSAGGI VOCALI WHATSAPP 1.4.0-beta01 - SMART ASSISTANT
+TRASCRIZIONE MESSAGGI VOCALI WHATSAPP 1.4.3-beta01 - COMPACT HOME
 
-TEST LOCALE - NON PUBBLICATO SU GITHUB
+SORGENTI PUBBLICATI SU GITHUB - APK 1.4.3 DA COMPILARE E COLLAUDARE
 
-Se hai installato l'APK pubblico 1.2.1 firmato, estrai questo ZIP in una NUOVA cartella e avvia PREPARA-APK-PUBBLICO.bat sullo stesso PC con la chiave esistente in %LOCALAPPDATA%\VocalTextSigning\vocaltext-release.p12. Non creare una nuova chiave: se manca, il BAT si ferma. Inserisci la password della chiave. L'APK firmato si trova in dist\Trascrizione-Messaggi-Vocali-1.4.0-beta01.apk.
+Se hai installato l'APK pubblico 1.4.0 firmato, estrai questo ZIP in una NUOVA cartella e avvia PREPARA-APK-PUBBLICO.bat sullo stesso PC con la chiave esistente in %LOCALAPPDATA%\VocalTextSigning\vocaltext-release.p12. Non creare una nuova chiave: se manca, il BAT si ferma. Inserisci la password della chiave. L'APK firmato si trova in dist\Trascrizione-Messaggi-Vocali-1.4.3-beta01.apk.
 
 COMPILA.bat invece genera un APK debug CPU per prove, con firma di sviluppo. Non installarlo sopra la versione pubblica se le firme sono diverse. Non disinstallare l'app per risolvere un errore di firma senza salvare i dati importanti.
 
 COMPILA-VULKAN-SPERIMENTALE.bat genera una variante DEBUG separata (Android 12+ ARM64, Vulkan 1.2 dichiarato dal dispositivo). Riutilizza i fix di compilazione precedenti; GPU facoltativa, attivabile nelle impostazioni. Non pubblicarla prima di averla provata. Se la GPU provoca un arresto nativo, al prossimo tentativo verrà disabilitata. Non è garantito il recupero del vocale in corso.
 
 NOVITÀ DA PROVARE
+0. Apri la Home: verifica il titolo completo su una sola riga, anche con dimensione caratteri e larghezza schermo diverse. Per Vulkan, avvia COMPILA-VULKAN-SPERIMENTALE.bat; l’APK 1.4.3-beta01-Vulkan sarà nella cartella VocalText.
 1. Impostazioni: attiva Scelta intelligente. Usa preferibilmente modelli già scaricati e non aumenta la classe di precisione scelta. I modelli quantizzati possono perdere precisione. Prova Tiny Q5_1 e Base Q5_1 con lo stesso vocale.
 2. Verifica ETA e bolla mentre trascrivi un vocale lungo. Il tempo è indicativo; nei vocali brevi può non essere stimabile.
 3. A trascrizione completata, premi Play. Appare barra di posizione, velocità 1x/1,5x/2x e segmento originale riconosciuto (timestamp Whisper). Le frasi possono non coincidere esattamente con l'audio. Nel testo modificato, la frase sincronizzata continua a mostrare il riconoscimento originale.
-4. Finestra flottante: Modifica testo -> Salva. Se lo storico era attivo, salva anche la correzione in quella voce. Nell'app, il testo era già modificabile; ora puoi salvare la correzione nello storico per una singola voce. La tastiera dell'overlay va collaudata su Android.
+4. Finestra flottante: premi la matita nella barra sotto la trascrizione -> Salva. Premi la i per i riferimenti e l’ultima icona per tornare al testo integrale. Verifica che Riassunto ed Esporta TXT non appaiano più. Se lo storico era attivo, salva anche la correzione in quella voce. Nell'app, il testo era già modificabile; ora puoi salvare la correzione nello storico per una singola voce. La tastiera dell'overlay va collaudata su Android.
 5. Impostazioni: attiva Notifica al completamento e concedi il permesso Android. Il testo privato non appare nella notifica.
 6. Impostazioni: Controlla aggiornamenti. GitHub Releases è la fonte predefinita se l'indirizzo personalizzato è vuoto. Le beta con APK CPU vengono incluse. Il controllo automatico è facoltativo e disattivato di default; il download si apre nel browser e l'installazione richiede conferma.
 
-La variante CPU resta compatibile con Android 10+; la GPU è sperimentale, con fallback su errori restituiti dal motore, non su crash nativi. Nessuna trascrizione viene inviata alla rete. La 1.4.0 aggiunge annullamento cooperativo, formattazione con anteprima, riferimenti, storico per data, conservazione all’accesso, importazione video e protezione schermate. Prova ciascuna funzione su Android. L’annullamento può attendere la fine di una fase nativa; l’audio già completato resta nello storico se attivo. I riferimenti sono indicativi. Traduzione, diarizzazione, registrazione, biometria, temi aggiuntivi e altri formati di export restano da sviluppare.
+La variante CPU resta compatibile con Android 10+; la GPU è sperimentale, con fallback su errori restituiti dal motore, non su crash nativi. Nessuna trascrizione viene inviata alla rete. La 1.4.2 mantiene annullamento cooperativo, formattazione con anteprima, storico per data, conservazione all’accesso, importazione video e protezione schermate. Prova ciascuna funzione su Android. L’annullamento può attendere la fine di una fase nativa; l’audio già completato resta nello storico se attivo. Traduzione, diarizzazione, registrazione, biometria, temi aggiuntivi e altri formati di export restano da sviluppare.
 
-Test eseguiti in questo ambiente: test puri delle politiche, delle versioni e di SmartText, verifica sintattica Java, XML e integrità ZIP. Non è stata eseguita la build Android/NDK né una prova su smartphone.
+Controlli del pacchetto 1.4.3: titolo senza interruzioni, layout adattivo, versione e integrità ZIP. Non è stata eseguita la build Android/NDK né una prova su smartphone.
 
 PUBBLICAZIONE: dopo avere compilato e provato l APK CPU firmato, avvia PUBBLICA-SU-GITHUB.bat. Aggiorna il repository esistente senza eliminare le anteprime, conserva la beta precedente e crea la nuova pre-release. Non carica la chiave di firma.
 

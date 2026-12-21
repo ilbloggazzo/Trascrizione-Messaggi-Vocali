@@ -219,7 +219,7 @@ if ($env:VOCALTEXT_PUBLIC_RELEASE -eq '1') {
     return
 }
 $apk = Join-Path $PSScriptRoot 'app\build\outputs\apk\debug\app-debug.apk'
-$apkName = 'Trascrizione-Messaggi-Vocali-1.4.0-beta01.apk'
-if ($env:VOCALTEXT_VULKAN -eq '1') { $apkName = 'Trascrizione-Messaggi-Vocali-1.4.0-beta01-Vulkan.apk' }
+$apkName = 'Trascrizione-Messaggi-Vocali-1.4.3-beta01.apk'
+if ($env:VOCALTEXT_VULKAN -eq '1') { $apkName = 'Trascrizione-Messaggi-Vocali-1.4.3-beta01-Vulkan.apk' }
 Copy-Item -LiteralPath $apk -Destination (Join-Path $PSScriptRoot $apkName) -Force
 Write-Host "APK pronto: $PSScriptRoot\$apkName" -ForegroundColor Green

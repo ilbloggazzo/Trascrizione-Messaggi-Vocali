@@ -28,7 +28,7 @@ $dist = Join-Path $PSScriptRoot 'dist'
 New-Item -ItemType Directory -Force $dist | Out-Null
 $unsigned = Join-Path $PSScriptRoot 'app\build\outputs\apk\release\app-release-unsigned.apk'
 $aligned = Join-Path $dist 'aligned-unsigned.tmp.apk'
-$apk = Join-Path $dist 'Trascrizione-Messaggi-Vocali-1.4.0-beta01.apk'
+$apk = Join-Path $dist 'Trascrizione-Messaggi-Vocali-1.4.3-beta01.apk'
 & $zipalign -P 16 -f 4 $unsigned $aligned
 Check-Exit 'zipalign non riuscito.'
 Write-Host 'Inserisci la password della chiave di firma (non viene salvata nello script).'

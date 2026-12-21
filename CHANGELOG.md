@@ -1,5 +1,19 @@
 # Changelog
 
+## 1.4.3-beta01 — Compact Home (sorgenti beta; APK in attesa)
+- Titolo completo della Home su una riga, con dimensione adattiva allo spazio disponibile.
+- Motore, azioni, impostazioni e variante sperimentale Vulkan invariati.
+
+## 1.4.2-beta01 — Compact UI (test locale)
+- Riassunto ed Esporta TXT sostituiti dalle icone Modifica testo e Informazioni nel testo in entrambe le interfacce.
+- Testo integrale ripristina la trascrizione; Copia e Condividi mantengono il testo completo.
+- Rimossa la matita duplicata accanto al titolo.
+
+## 1.4.1-beta01 — Compact UI (test locale)
+- Rimossa la funzione Informazioni nel testo dall’app e dalla finestra flottante.
+- Modifica testo tramite icona a matita a destra del titolo, con area tattile di 48 dp.
+- Formattazione, salvataggio delle correzioni e motore di trascrizione invariati.
+
 ## 1.4.0-beta01 — Smart Assistant (pre-release)
 - Annullamento cooperativo del vocale in corso (app e overlay), con controllo anche durante importazione e decodifica; latenza variabile secondo il backend.
 - Formattazione locale con anteprima, paragrafi e rimozione facoltativa degli intercalari. Il testo originale non viene sovrascritto senza conferma.

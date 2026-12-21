@@ -60,3 +60,5 @@ tests/TestPolicies.java
 app/src/main/java/it/vocaltext/app/SmartText.java
 tests/TestSmartText.java
 CARICA-SORGENTI-SU-GITHUB.bat
+app/src/main/res/drawable/ic_action_edit.xml
+app/src/main/res/drawable/ic_action_info.xml
